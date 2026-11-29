@@ -1,18 +1,34 @@
-<h1>おすすめ投稿編集</h1>
-<p>投稿したおすすめ理由を編集できます。</p>
+<section class="post-form py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-8">
+                <h1 class="fw-bold display-6 mb-2">おすすめ投稿編集</h1>
+                <p class="text-muted mb-4">投稿したおすすめ理由を編集できます。</p>
 
-<%= form_with model: @post do |f| %>
-  <div>
-    <p>芸人名orコンビ名</p>
-    <%= @post.comedian.name %>
-  </div>
+                <div class="card rounded-3 shadow-sm">
+                    <div class="card-body p-4">
+                        <%= form_with model: @post do |f| %>
+                            <div class="mb-4">
+                                <p class="form-label fw-medium">芸人名orコンビ名</p>
+                                <div class="bg-body-secondary border rounded px-3 py-2">
+                                    <%= @post.comedian.name %>
+                                </div>
+                                <p class="form-text">芸人名は変更できません</p>
+                            </div>
 
-  <div>
-    <%= f.label :content, "おすすめ理由"%>
-    <%= f.text_area :content %>
-  </div>
-  
-  <%= f.submit "変更を保存する" %>
-<% end %>
+                            <div class="mb-4">
+                                <%= f.label :content, "おすすめ理由", class: "form-label fw-medium" %>
+                                <%= f.text_area :content, rows: 5, class: "form-control" %>
+                            </div>
 
-<%= link_to "キャンセル", comedian_path(@post.comedian_id)%>
+                            <div class="d-flex justify-content-end gap-3 border-top pt-3">
+                                <%= f.submit "変更を保存する", class: "btn btn-primary-custom" %>
+                                <%= link_to "キャンセル", comedian_path(@post.comedian_id), class: "btn btn-secondary-custom" %>
+                            </div>
+                        <% end %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,7 +1,23 @@
-<h1><%= @comedian.name %></h1>
-
-<% @posts.each do |post| %>
-  <p><%= post.content %></p>
-<% end %>
-
-<%= link_to "おすすめ一覧に戻る", posts_path %>
+<section class="comedian-show py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="fw-bold display-6 mb-2"><%= @comedian.name %></h1>
+                <p class="text-muted">みんなから寄せられたおすすめ理由をチェックしよう！</p>
+            </div>
+            <%= link_to "おすすめ一覧に戻る", posts_path, class: "btn btn-secondary-custom" %>
+        </div>
+        <div class="row g-4">   
+            <% @posts.each do |post| %>
+                <div class="col-6">
+                    <div class="card rounded-3 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <h2 class="card-title border-bottom fs-5 fw-bold pb-3">おすすめ理由</h2>
+                            <p class="card-text text-muted"><%= post.content %></p>
+                        </div>
+                    </div>
+                </div>
+            <% end %>
+        </div>
+    </div>
+</section>
