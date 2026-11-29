@@ -1,16 +1,31 @@
-<h1>おすすめを投稿する</h1>
-<p>あなたのおすすめ芸人と、その魅力を教えてください</p>
+<section class="post-form py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-8">
+                <h1 class="fw-bold display-6 mb-2">おすすめを投稿する</h1>
+                <p class="text-muted mb-4">あなたのおすすめ芸人と、その魅力を教えてください</p>
 
-<%= form_with model: @post do |f| %>
-  <div>
-    <%= label_tag :comedian_name, "芸人名orコンビ名" %>
-    <%= text_field_tag :comedian_name, params[:comedian_name] %>
-  </div>
+                <div class="card rounded-3 shadow-sm">
+                    <div class="card-body p-4">
+                        <%= form_with model: @post do |f| %>
+                            <div class="mb-4">
+                                <%= label_tag :comedian_name, "芸人名orコンビ名", class: "form-label fw-medium" %>
+                                <%= text_field_tag :comedian_name, params[:comedian_name], placeholder: "例：フットボールアワー", class: "form-control" %>
+                            </div>
 
-  <div>
-    <%= f.label :content, "おすすめ理由"%>
-    <%= f.text_area :content %>
-  </div>
-  
-  <%= f.submit "投稿する" %>
-<% end %>
+                            <div class="mb-4">
+                                <%= f.label :content, "おすすめ理由", class: "form-label fw-medium" %>
+                                <%= f.text_area :content, placeholder: "例：漫才もトークも面白い", rows: 5, class: "form-control" %>
+                            </div>
+
+                            <div class="d-flex justify-content-end gap-3 border-top pt-3">
+                                <%= f.submit "投稿する", class: "btn btn-primary-custom" %>
+                                <%= link_to "キャンセル", posts_path, class: "btn btn-secondary-custom" %>
+                            </div>
+                        <% end %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
