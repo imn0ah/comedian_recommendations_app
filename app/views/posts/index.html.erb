@@ -1,10 +1,28 @@
-<h1>みんなのおすすめ一覧</h1>
-<p>みんながおすすめした芸人をチェックしよう！</p>
-
-<% @comedians.each do |comedian| %>
-  <p><%= link_to comedian.name, comedian_path(comedian.id) %></p>
-  <p><%= comedian.posts.order(created_at: :desc).first.content %></p>
-<% end %>
-
-
-<%= link_to "おすすめ投稿をする", new_post_path %>
+<section class="post-index py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="fw-bold display-6 mb-2">みんなのおすすめ一覧</h1>
+                <p class="text-muted">みんながおすすめした芸人をチェックしよう！</p>
+            </div>
+            <div>
+                <%= link_to "おすすめ投稿をする", new_post_path, class: "btn btn-primary-custom" %>
+            </div>
+        </div>
+        <div class="row g-4">
+            <% @comedians.each do |comedian| %>
+                <div class="col-6">
+                    <div class="card rounded-3 shadow-sm h-100">
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h2 class="card-title fs-5 fw-bold border-bottom pb-3"><%= comedian.name %></h2>
+                            <p class="card-text text-muted"><%= comedian.posts.order(created_at: :desc).first.content %></p>
+                            <div class="text-end mt-auto">
+                                <%= link_to "詳しく見る", comedian_path(comedian.id), class: "text-decoration-none post-detail-link fw-medium" %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% end %>
+        </div>
+    </div>
+</section>

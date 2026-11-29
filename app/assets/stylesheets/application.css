@@ -30,6 +30,14 @@
     --bs-btn-hover-border-color: #F28C28;
 }
 
+.post-index {
+    background-color: #FAF1E3;
+}
+
+.post-detail-link {
+    color: #B45F16;
+}
+
 .header-logo {
     background-color: #F28C28;
     color: #FFFFFF;
