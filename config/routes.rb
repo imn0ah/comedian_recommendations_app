@@ -1,7 +1,7 @@
 Rails.application.routes.draw do
   root "home#index"
   devise_for :users
-  resources :recommendations, only: [ :index ]
+  resources :recommendations, only: [ :new, :create ]
   resources :posts, only: [ :index, :new, :create, :edit, :update ]
   resources :comedians, only: [ :show ]
   resource :user, only: [ :show ]
