@@ -5,7 +5,7 @@
     <% end %>
 
   <nav class="d-flex align-items-center gap-3">
-    <%= link_to "AIおすすめ", recommendations_path, class: "text-dark text-decoration-none fw-medium" %>
+    <%= link_to "AIおすすめ", new_recommendation_path, class: "text-dark text-decoration-none fw-medium" %>
     <%= link_to "みんなのおすすめ", posts_path, class: "text-dark text-decoration-none fw-medium" %>
     <% if user_signed_in? %>
       <%= link_to "マイページ", user_path, class: "text-dark text-decoration-none fw-medium" %>

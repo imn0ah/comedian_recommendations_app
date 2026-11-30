@@ -1,0 +1,6 @@
+<h1>あなたにおすすめの芸人はこちら！！</h1>
+
+<% @recommendations["recommendations"].each do | recommendation | %>
+  <p><%= recommendation["name"] %></p>
+  <p><%= recommendation["reason"] %></p>
+<% end %>

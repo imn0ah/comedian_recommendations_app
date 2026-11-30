@@ -1,0 +1,13 @@
+<h1>AIでおすすめを探す</h1>
+
+<%= form_with url:recommendations_path, method: :post, data: { turbo: false } do |f| %>
+<%= f.label :mood, "今の気分" %>
+<%= f.select :mood, ["思いっきり笑いたい", "ほっこりしたい", "じわじわ笑いたい", "こだわらない"]%>
+<%= f.label :genre, "ジャンル" %>
+<%= f.select :genre, ["漫才", "コント", "フリートーク", "こだわらない"]%>
+<%= f.label :style, "スタイル" %>
+<%= f.select :style, ["テンポが良い", "シュール", "共感できる", "こだわらない"]%>
+<%= f.label :popularity, "知名度" %>
+<%= f.select :popularity, ["有名", "お笑い好きは知っている", "まだあまり知られていない芸人", "こだわらない"]%>
+<%= f.submit "この条件でおすすめを探す" %>
+<% end %>
