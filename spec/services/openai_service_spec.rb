@@ -10,7 +10,7 @@ RSpec.describe OpenaiService do
                 "recommendations" => [
                     { "name" => "千鳥", "reason" => "推薦理由１" },
                     { "name" => "博多華丸・大吉", "reason" => "推薦理由２" },
-                    { "name" => "野生爆弾", "reason" => "推薦理由3" },
+                    { "name" => "野生爆弾", "reason" => "推薦理由3" }
                 ]
             }
     end
