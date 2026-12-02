@@ -31,10 +31,14 @@ RSpec.describe OpenaiService do
     it "OpenAI APIから取得した情報をhash型で入手すること" do
       allow(responses).to receive(:create).and_return(response)
 
-      expect(service.generate(**conditions)).to eq(response_data)
+      expect(service.generate(**conditions)).to eq({
+        success: true,
+        response: response_data,
+        error: nil
+      })
     end
 
-    it "APIエラーが発生した場合にnilを返すこと" do
+    it "APIエラーが発生した場合にエラー情報を含むHashを返すこと" do
       error = OpenAI::Errors::APIError.new(
         url: "https://api.openai.com/v1/responses",
         message: "APIエラーが発生しました"
@@ -42,7 +46,11 @@ RSpec.describe OpenaiService do
 
       allow(responses).to receive(:create).and_raise(error)
 
-      expect(service.generate(**conditions)).to be_nil
+      expect(service.generate(**conditions)).to eq({
+        success: false,
+        response: nil,
+        error: "AIにエラーが生じました"
+      })
     end
   end
 end

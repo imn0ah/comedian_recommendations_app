@@ -1,5 +1,9 @@
 <h1>AIでおすすめを探す</h1>
 
+<% if @error.present? %>
+    <%= @error %>
+<% end %>
+
 <%= form_with url:recommendations_path, method: :post, data: { turbo: false } do |f| %>
 <%= f.label :mood, "今の気分" %>
 <%= f.select :mood, ["思いっきり笑いたい", "ほっこりしたい", "じわじわ笑いたい", "こだわらない"]%>
