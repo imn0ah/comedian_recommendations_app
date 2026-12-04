@@ -38,6 +38,21 @@ RSpec.describe OpenaiService do
       })
     end
 
+    it "リクエストの値を正常に渡せる" do
+        expect(responses).to receive(:create).with(
+            hash_including(
+                input: include(
+                    "気分：#{conditions[:mood]}",
+                    "ジャンル：#{conditions[:genre]}",
+                    "スタイル：#{conditions[:style]}",
+                    "知名度：#{conditions[:popularity]}"
+                )
+            )
+        ).and_return(response)
+
+        service.generate(**conditions)
+    end
+
     it "APIエラーが発生した場合にエラー情報を含むHashを返すこと" do
       error = OpenAI::Errors::APIError.new(
         url: "https://api.openai.com/v1/responses",
@@ -51,6 +66,156 @@ RSpec.describe OpenaiService do
         response: nil,
         error: "AIにエラーが生じました"
       })
+    end
+
+    it "推薦結果が３組ではない場合にエラー情報を返すこと" do
+        invalid_response_data = response_data["recommendations"]
+        invalid_response_data.pop
+
+        allow(responses).to receive(:create).and_return(response)
+        expect(service.generate(**conditions)).to eq({
+            success: false,
+            response: nil,
+            error: "おすすめの取得に失敗しました"
+        })
+    end
+
+    it "推薦結果のnameが空の場合にエラー情報を返すこと" do
+        recommendations = response_data["recommendations"]
+        recommendation = recommendations[0]
+        recommendation["name"] = ""
+
+
+        allow(responses).to receive(:create).and_return(response)
+        expect(service.generate(**conditions)).to eq({
+            success: false,
+            response: nil,
+            error: "おすすめの取得に失敗しました"
+        })
+    end
+
+    it "推薦結果のreasonが空の場合にエラー情報を返すこと" do
+        recommendations = response_data["recommendations"]
+        recommendation = recommendations[0]
+        recommendation["reason"] = ""
+
+        allow(responses).to receive(:create).and_return(response)
+        expect(service.generate(**conditions)).to eq({
+            success: false,
+            response: nil,
+            error: "おすすめの取得に失敗しました"
+        })
+    end
+
+    it "推薦結果のnameがString型ではない場合にエラー情報を返すこと" do
+        recommendations = response_data["recommendations"]
+        recommendation = recommendations[0]
+        recommendation["name"] = 123
+
+
+        allow(responses).to receive(:create).and_return(response)
+        expect(service.generate(**conditions)).to eq({
+            success: false,
+            response: nil,
+            error: "おすすめの取得に失敗しました"
+        })
+    end
+
+    it "推薦結果のreasonがString型ではない場合にエラー情報を返すこと" do
+        recommendations = response_data["recommendations"]
+        recommendation = recommendations[0]
+        recommendation["reason"] = 123
+
+        allow(responses).to receive(:create).and_return(response)
+        expect(service.generate(**conditions)).to eq({
+            success: false,
+            response: nil,
+            error: "おすすめの取得に失敗しました"
+        })
+    end
+
+    it "推薦結果全体がHash型ではない場合にエラーを返すこと" do
+        allow(response).to receive(:output_text).and_return(response_data["recommendations"].to_json)
+
+        allow(responses).to receive(:create).and_return(response)
+        expect(service.generate(**conditions)).to eq({
+            success: false,
+            response: nil,
+            error: "おすすめの取得に失敗しました"
+        })
+    end
+
+    it "recommendationsがArray型ではない場合にエラー情報を返すこと" do
+        response_data["recommendations"] = "推薦理由"
+
+        allow(responses).to receive(:create).and_return(response)
+        expect(service.generate(**conditions)).to eq({
+            success: false,
+            response: nil,
+            error: "おすすめの取得に失敗しました"
+        })
+    end
+
+    it "配列内の要素がHash型ではない場合にエラー情報を返すこと" do
+        recommendations = response_data["recommendations"]
+        recommendations[0] = "芸人１"
+
+        allow(responses).to receive(:create).and_return(response)
+        expect(service.generate(**conditions)).to eq({
+            success: false,
+            response: nil,
+            error: "おすすめの取得に失敗しました"
+        })
+    end
+
+    it "output_textが空の場合にエラー情報を返す" do
+        allow(response).to receive(:output_text).and_return("")
+
+        allow(responses).to receive(:create).and_return(response)
+        expect(service.generate(**conditions)).to eq({
+            success: false,
+            response: nil,
+            error: "おすすめの取得に失敗しました"
+        })
+    end
+
+    it "不正なJSONが返された場合にエラーを返す" do
+        allow(response).to receive(:output_text).and_return("こんにちは")
+
+        allow(responses).to receive(:create).and_return(response)
+        expect(service.generate(**conditions)).to eq({
+            success: false,
+            response: nil,
+            error: "芸人情報の取得に失敗しました"
+        })
+    end
+
+    it "APIへの接続に失敗した場合エラ情報を返すこと" do
+        error = OpenAI::Errors::APIConnectionError.new(
+            url: "https://api.openai.com/v1/responses",
+            message: "AIにエラーが生じました"
+        )
+
+        allow(responses).to receive(:create).and_raise(error)
+        expect(service.generate(**conditions)).to eq({
+            success: false,
+            response: nil,
+            error: "AIにエラーが生じました"
+        })
+    end
+
+    it "APIのタイムアウトが発生した場合にエラー情報を返すこと" do
+        error = OpenAI::Errors::APITimeoutError.new(
+            url: "https://api.openai.com/v1/responses",
+            message: "AIにエラーが生じました"
+        )
+
+        allow(responses).to receive(:create).and_raise(error)
+        expect(service.generate(**conditions)).to eq({
+            success: false,
+            response: nil,
+            error: "AIにエラーが生じました"
+        })
     end
   end
 end
