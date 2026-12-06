@@ -3,4 +3,8 @@
 <% @recommendations["recommendations"].each do | recommendation | %>
   <p><%= recommendation["name"] %></p>
   <p><%= recommendation["reason"] %></p>
+
+  <% recommendation["videos"].each do |video| %>
+    <p><%= link_to video["title"], video["url"] %></p>
+  <% end %>
 <% end %>
