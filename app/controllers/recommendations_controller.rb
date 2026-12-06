@@ -4,12 +4,6 @@ class RecommendationsController < ApplicationController
 
   def create
     service = OpenaiService.new
-    @recommendations = service.generate(
-      mood: params[:mood],
-      genre: params[:genre],
-      style: params[:style],
-      popularity: params[:popularity]
-    )
 
     response = service.generate(
       mood: params[:mood],
@@ -20,6 +14,12 @@ class RecommendationsController < ApplicationController
 
     if response[:success]
       @recommendations = response[:response]
+      youtube_service = YoutubeService.new
+      videos_result = youtube_service.search(
+        recommendations: @recommendations["recommendations"],
+        genre: params[:genre]
+      )
+      @recommendations["recommendations"] = videos_result
     else
       @error = response[:error]
       render :new

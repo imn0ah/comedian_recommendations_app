@@ -2,23 +2,60 @@ require "net/http"
 require "json"
 
 class YoutubeService
-  def search
+  def search(recommendations:, genre:)
     uri = URI("https://www.googleapis.com/youtube/v3/search")
 
-    uri.query = URI.encode_www_form(
-      part: "snippet",
-      q: "漫才",
-      type: "video",
-      maxResults: 5,
-      key: ENV["YOUTUBE_API_KEY"]
-    )
+    recommendations.map do |recommendation|
+      search_query = if genre == "こだわらない"
+        recommendation["name"] + " " + "ネタ"
+      else
+        recommendation["name"] + " " + genre
+      end
+      uri.query = URI.encode_www_form(
+        part: "snippet",
+        q: search_query,
+        type: "video",
+        maxResults: 5,
+        key: ENV["YOUTUBE_API_KEY"]
+      )
 
-    response = Net::HTTP.get_response(uri)
+      response = Net::HTTP.get_response(uri)
 
-    if response.is_a?(Net::HTTPSuccess)
-        JSON.parse(response.body)
-    else
-        nil
+      if response.is_a?(Net::HTTPSuccess)
+        parsed_response = JSON.parse(response.body)
+        videos = parsed_response["items"]
+
+        priority_videos = []
+        other_videos = []
+
+        videos.each do |video|
+          video_id = video["id"]["videoId"]
+          video_title = video["snippet"]["title"]
+          next unless video_title.include?(recommendation["name"])
+          next if video_title.include?("睡眠用") || video_title.include?("作業用") || video_title.include?("BGM")
+          video_channel = video["snippet"]["channelTitle"]
+          video_url = "https://www.youtube.com/watch?v=" + video_id
+          if genre != "こだわらない" && video_title.include?(genre)
+            priority_videos << {
+              "title" => video_title,
+              "url" => video_url,
+              "channel_title" => video_channel
+            }
+          else
+            other_videos << {
+              "title" => video_title,
+              "url" => video_url,
+              "channel_title" => video_channel
+            }
+          end
+        end
+
+        sorted_videos = priority_videos + other_videos
+
+        recommendation.merge("videos" => sorted_videos)
+      else
+        recommendation.merge("videos" => [])
+      end
     end
   end
 end
