@@ -26,12 +26,14 @@ RSpec.describe YoutubeService do
                 {
                     "name" => "千鳥",
                     "reason" => "推薦理由1",
-                    "videos" => []
+                    "videos" => [],
+                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D"
                 },
                 {
                     "name" => "かまいたち",
                     "reason" => "推薦理由2",
-                    "videos" => []
+                    "videos" => [],
+                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D"
                 }
             ])
         end
@@ -45,14 +47,14 @@ RSpec.describe YoutubeService do
                 {
                     "name" => "千鳥",
                     "reason" => "推薦理由1",
-                    "videos" => []
-
+                    "videos" => [],
+                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D"
                 },
                 {
                     "name" => "かまいたち",
                     "reason" => "推薦理由2",
-                    "videos" => []
-
+                    "videos" => [],
+                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D"
                 }
             ])
         end

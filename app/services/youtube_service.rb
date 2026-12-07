@@ -11,6 +11,7 @@ class YoutubeService
       else
         recommendation["name"] + " " + genre
       end
+      search_url = "https://www.youtube.com/results?" + URI.encode_www_form(search_query: search_query)
       uri.query = URI.encode_www_form(
         part: "snippet",
         q: search_query,
@@ -52,9 +53,9 @@ class YoutubeService
 
         sorted_videos = priority_videos + other_videos
 
-        recommendation.merge("videos" => sorted_videos)
+        recommendation.merge("videos" => sorted_videos, "search_url" => search_url)
       else
-        recommendation.merge("videos" => [])
+        recommendation.merge("videos" => [], "search_url" => search_url)
       end
     end
   end

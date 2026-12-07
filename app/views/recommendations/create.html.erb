@@ -1,10 +1,17 @@
 <h1>あなたにおすすめの芸人はこちら！！</h1>
 
-<% @recommendations["recommendations"].each do | recommendation | %>
-  <p><%= recommendation["name"] %></p>
-  <p><%= recommendation["reason"] %></p>
+<% @recommendations["recommendations"].each do |recommendation| %>
+    <p><%= recommendation["name"] %></p>
+    <p><%= recommendation["reason"] %></p>
 
-  <% recommendation["videos"].each do |video| %>
-    <p><%= link_to video["title"], video["url"] %></p>
-  <% end %>
+    <% if recommendation["videos"].empty? %>
+        <p>動画の取得に失敗しました</p>
+        <p><%= link_to "YouTubeで動画を探す", recommendation["search_url"] %></p>
+    <% else %>
+        <% recommendation["videos"].each do |video| %>
+            <p><%= link_to video["title"], video["url"] %></p>
+        <% end %>
+
+        <p><%= link_to "もっと#{recommendation["name"]}の動画を探す", recommendation["search_url"] %></p>
+    <% end %>
 <% end %>
