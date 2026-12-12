@@ -1,17 +1,74 @@
-<h1>AIでおすすめを探す</h1>
+<div class="recommendation-form py-5">
+    <div class="container">
+        <div class="text-center mb-3">
+            <h1 class="fw-bold">AIでおすすめを探す</h1>
+            <p class="text-muted mb-4">今のあなたにぴったりのお笑いを見つけよう！</p>
+        </div>
 
-<% if @error.present? %>
-    <%= @error %>
-<% end %>
+        <% if @error.present? %>
+            <%= @error %>
+        <% end %>
 
-<%= form_with url:recommendations_path, method: :post, data: { turbo: false } do |f| %>
-<%= f.label :mood, "今の気分" %>
-<%= f.select :mood, ["思いっきり笑いたい", "ほっこりしたい", "じわじわ笑いたい", "こだわらない"]%>
-<%= f.label :genre, "ジャンル" %>
-<%= f.select :genre, ["漫才", "コント", "フリートーク", "こだわらない"]%>
-<%= f.label :style, "スタイル" %>
-<%= f.select :style, ["テンポが良い", "シュール", "共感できる", "こだわらない"]%>
-<%= f.label :popularity, "知名度" %>
-<%= f.select :popularity, ["有名", "お笑い好きは知っている", "まだあまり知られていない芸人", "こだわらない"]%>
-<%= f.submit "この条件でおすすめを探す" %>
-<% end %>
+        <div class="bg-white rounded-4 shadow-sm p-4 mx-auto recommendation-card">
+            <%= form_with url: recommendations_path, method: :post, data: { turbo: false } do |f| %>
+                <fieldset class="mb-4 pb-4 border-bottom">
+                    <legend class="fs-5 fw-bold mb-3">
+                    <i class="bi bi-emoji-smile hero-highlight me-2" aria-hidden="true"></i>
+                        今の気分
+                    </legend>
+                        <div class="row g-2">
+                            <% ["思いっきり笑いたい", "ほっこりしたい", "じわじわ笑いたい", "こだわらない"].each do |mood| %>
+                                <div class="col-6">
+                                    <%= f.radio_button :mood, mood, class: "btn-check" %>
+                                    <%= f.label :mood, mood, value: mood, class: "btn w-100 py-3 recommendation-option" %>
+                                </div>
+                            <% end %>
+                        </div>
+                </fieldset>
+                <fieldset class="mb-4 pb-4 border-bottom">
+                    <legend class="fs-5 fw-bold mb-3">
+                    <i class="bi bi-mic hero-highlight me-2" aria-hidden="true"></i>
+                        ジャンル
+                    </legend>
+                        <div class="row g-2">
+                            <% ["漫才", "コント", "フリートーク", "こだわらない"].each do |genre| %>
+                                <div class="col-6">
+                                    <%= f.radio_button :genre, genre, class: "btn-check" %>
+                                    <%= f.label :genre, genre, value: genre, class: "btn w-100 py-3 recommendation-option" %>
+                                </div>
+                            <% end %>
+                        </div>
+                </fieldset>
+                <fieldset class="mb-4 pb-4 border-bottom">
+                    <legend class="fs-5 fw-bold mb-3">
+                    <i class="bi bi-stars hero-highlight me-2" aria-hidden="true"></i>
+                        スタイル
+                    </legend>
+                        <div class="row g-2">
+                            <% ["テンポが良い", "シュール", "共感できる", "こだわらない"].each do |style| %>
+                                <div class="col-6">
+                                    <%= f.radio_button :style, style, class: "btn-check" %>
+                                    <%= f.label :style, style, value: style, class: "btn w-100 py-3 recommendation-option" %>
+                                </div>
+                            <% end %>
+                        </div>
+                </fieldset>
+                <fieldset class="mb-4 pb-4 border-bottom">
+                    <legend class="fs-5 fw-bold mb-3">
+                    <i class="bi bi-people hero-highlight me-2" aria-hidden="true"></i>
+                        知名度
+                    </legend>
+                        <div class="row g-2">
+                            <% ["有名", "お笑い好きは知っている", "まだあまり知られていない", "こだわらない"].each do |popularity| %>
+                                <div class="col-6">
+                                    <%= f.radio_button :popularity, popularity, class: "btn-check" %>
+                                    <%= f.label :popularity, popularity, value: popularity, class: "btn w-100 py-3 recommendation-option" %>
+                                </div>
+                            <% end %>
+                        </div>
+                </fieldset>
+                <%= f.submit "この条件でおすすめを探す", class: "btn btn-primary-custom w-100 py-3 fw-bold rounded-3" %>
+            <% end %>
+        </div>
+    </div>
+</div>
