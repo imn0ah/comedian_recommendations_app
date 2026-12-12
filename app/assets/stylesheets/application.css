@@ -42,9 +42,38 @@
     background-color: #FAF1E3;
 }
 
-
 .comedian-show {
     background-color: #FAF1E3;
+}
+
+.recommendation-form {
+    background-color: #FAF1E3;
+}
+
+.recommendation-card {
+    max-width: 600px;
+}
+
+.recommendation-option {
+    background-color: #FFFCF8;
+    color: #292524;
+    border: 1px solid #e5d8c7;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.btn-check:checked + .recommendation-option {
+    background-color: #F28C28;
+    border-color: #D97706;
+    color: #292524;
+    font-weight: 600;
+}
+
+.btn-check + .recommendation-option:hover {
+    background-color: #FCE4C9;
+    border-color: #F28C28;
+    color: #292524;
 }
 
 .header-logo {
