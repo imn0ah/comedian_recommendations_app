@@ -36,17 +36,20 @@ class YoutubeService
           next if video_title.include?("睡眠用") || video_title.include?("作業用") || video_title.include?("BGM")
           video_channel = video["snippet"]["channelTitle"]
           video_url = "https://www.youtube.com/watch?v=" + video_id
+          video_thumbnail_url = video.dig("snippet", "thumbnails", "medium", "url")
           if genre != "こだわらない" && video_title.include?(genre)
             priority_videos << {
               "title" => video_title,
               "url" => video_url,
-              "channel_title" => video_channel
+              "channel_title" => video_channel,
+              "thumbnail_url" => video_thumbnail_url
             }
           else
             other_videos << {
               "title" => video_title,
               "url" => video_url,
-              "channel_title" => video_channel
+              "channel_title" => video_channel,
+              "thumbnail_url" => video_thumbnail_url
             }
           end
         end

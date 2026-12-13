@@ -76,6 +76,10 @@
     color: #292524;
 }
 
+.recommendation-result {
+    background-color: #FAF1E3;
+}
+
 .header-logo {
     background-color: #F28C28;
     color: #FFFFFF;

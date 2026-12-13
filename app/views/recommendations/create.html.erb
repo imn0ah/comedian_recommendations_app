@@ -1,17 +1,42 @@
-<h1>あなたにおすすめの芸人はこちら！！</h1>
+<div class="recommendation-result py-5">
+    <div class="container">
+        <h1 class="text-center fw-bold mb-4">あなたにおすすめの芸人はこちら！！</h1>
 
-<% @recommendations["recommendations"].each do |recommendation| %>
-    <p><%= recommendation["name"] %></p>
-    <p><%= recommendation["reason"] %></p>
+        <div class="row g-4">
+            <% @recommendations["recommendations"].each do |recommendation| %>
+                <div class="col-lg-4">
+                    <div class="bg-white rounded-4 shadow-sm p-4 h-100 d-flex flex-column">
+                        <h2 class="fs-4 fw-bold text-center border-bottom pb-3 mb-3"><%= recommendation["name"] %></h2>
+                        <h3 class="fs-6 fw-bold mb-2">
+                            <i class="bi bi-stars hero-highlight me-2" aria-hidden="true"></i>
+                            推薦理由
+                        </h3>
+                        <p class="small mb-4"><%= recommendation["reason"] %></p>
 
-    <% if recommendation["videos"].empty? %>
-        <p>動画の取得に失敗しました</p>
-        <p><%= link_to "YouTubeで動画を探す", recommendation["search_url"] %></p>
-    <% else %>
-        <% recommendation["videos"].each do |video| %>
-            <p><%= link_to video["title"], video["url"] %></p>
-        <% end %>
+                        <h3 class="fs-6 fw-bold mb-3">
+                            <i class="bi bi-youtube hero-highlight me-2"></i>
+                            おすすめ動画
+                        </h3>
+                        <% if recommendation["videos"].empty? %>
+                            <%= image_tag("no_video.png", class: "img-fluid w-100 rounded-3 mb-2") %>
+                            <p class="mt-auto mb-0"><%= link_to "YouTubeで動画を探す", recommendation["search_url"], class: "btn btn-secondary-custom w-100 rounded-3 small" %></p>
+                        <% else %>
+                            <% videos = recommendation["videos"] %>
+                            <% main_video = videos.first %>
+                            <% if main_video["thumbnail_url"].present? %>
+                                <%= link_to image_tag(main_video["thumbnail_url"], {class: "img-fluid w-100 rounded-3 mb-2"}), main_video["url"] %>
+                            <% end %>
+                            <p><%= link_to main_video["title"], main_video["url"], class: "fw-bold text-decoration-none post-detail-link" %></p>
+                            <% other_videos = videos.drop(1).first(2) %>
+                            <% other_videos.each do |video| %>
+                                <p><%= link_to video["title"], video["url"], class: "small text-decoration-none post-detail-link" %></p>
+                            <% end %>
 
-        <p><%= link_to "もっと#{recommendation["name"]}の動画を探す", recommendation["search_url"] %></p>
-    <% end %>
-<% end %>
+                            <p class="mt-auto mb-0"><%= link_to "もっと#{recommendation["name"]}の動画を探す", recommendation["search_url"], class: "btn btn-secondary-custom w-100 rounded-3 small" %></p>
+                        <% end %>
+                    </div>
+                </div>
+            <% end %>
+        </div>
+    </div>
+</div>
