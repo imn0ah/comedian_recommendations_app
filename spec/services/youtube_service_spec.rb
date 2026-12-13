@@ -91,7 +91,7 @@ RSpec.describe YoutubeService do
             service.search(recommendations:, genre: "こだわらない")
         end
 
-        it "動画タイトル・動画URL・チャンネル情報が取得できること" do
+        it "動画タイトル・動画URL・チャンネル情報・サムネイルURLが取得できること" do
             response_data = {
                 "items" => [
                     {
@@ -100,7 +100,12 @@ RSpec.describe YoutubeService do
                         },
                         "snippet" => {
                             title: "千鳥の漫才",
-                            channelTitle: "test_channel_title"
+                            channelTitle: "test_channel_title",
+                            "thumbnails" => {
+                                "medium" => {
+                                    url: "https://i.ytimg.com/vi/test_video_1/mqdefault.jpg"
+                                }
+                            }
                         }
                     },
                     {
@@ -109,7 +114,12 @@ RSpec.describe YoutubeService do
                         },
                         "snippet" => {
                             title: "かまいたちの漫才",
-                            channelTitle: "test_channel_title_2"
+                            channelTitle: "test_channel_title_2",
+                            "thumbnails" => {
+                                "medium" => {
+                                    url: "https://i.ytimg.com/vi/test_video_2/mqdefault.jpg"
+                                }
+                            }
                         }
                     }
 
@@ -129,7 +139,8 @@ RSpec.describe YoutubeService do
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_1",
                             "title" => "千鳥の漫才",
-                            "channel_title" => "test_channel_title"
+                            "channel_title" => "test_channel_title",
+                            "thumbnail_url" => "https://i.ytimg.com/vi/test_video_1/mqdefault.jpg"
                         }
                     ],
                     "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D"
@@ -141,7 +152,9 @@ RSpec.describe YoutubeService do
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_2",
                             "title" => "かまいたちの漫才",
-                            "channel_title" => "test_channel_title_2"
+                            "channel_title" => "test_channel_title_2",
+                            "thumbnail_url" => "https://i.ytimg.com/vi/test_video_2/mqdefault.jpg"
+
                         }
                     ],
                     "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D"
@@ -196,7 +209,8 @@ RSpec.describe YoutubeService do
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_1",
                             "title" => "千鳥の漫才",
-                            "channel_title" => "test_channel_title"
+                            "channel_title" => "test_channel_title",
+                            "thumbnail_url" => nil
                         }
                     ],
                     "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D"
@@ -208,7 +222,8 @@ RSpec.describe YoutubeService do
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_2",
                             "title" => "かまいたちの漫才",
-                            "channel_title" => "test_channel_title_2"
+                            "channel_title" => "test_channel_title_2",
+                            "thumbnail_url" => nil
                         }
                     ],
                     "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D"
@@ -280,7 +295,8 @@ RSpec.describe YoutubeService do
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_1",
                             "title" => "千鳥の漫才",
-                            "channel_title" => "test_channel_title"
+                            "channel_title" => "test_channel_title",
+                            "thumbnail_url" => nil
                         }
                     ],
                     "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D"
@@ -292,7 +308,8 @@ RSpec.describe YoutubeService do
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_2",
                             "title" => "かまいたちの漫才",
-                            "channel_title" => "test_channel_title_2"
+                            "channel_title" => "test_channel_title_2",
+                            "thumbnail_url" => nil
                         }
                     ],
                     "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D"
@@ -356,12 +373,14 @@ RSpec.describe YoutubeService do
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_2",
                             "title" => "千鳥の漫才",
-                            "channel_title" => "test_channel_title_2"
+                            "channel_title" => "test_channel_title_2",
+                            "thumbnail_url" => nil
                         },
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_1",
                             "title" => "千鳥のコント",
-                            "channel_title" => "test_channel_title"
+                            "channel_title" => "test_channel_title",
+                            "thumbnail_url" => nil
                         }
                     ],
                     "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D"
@@ -373,12 +392,14 @@ RSpec.describe YoutubeService do
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_4",
                             "title" => "かまいたちの漫才",
-                            "channel_title" => "test_channel_title_4"
+                            "channel_title" => "test_channel_title_4",
+                            "thumbnail_url" => nil
                         },
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_3",
                             "title" => "かまいたちのコント",
-                            "channel_title" => "test_channel_title_3"
+                            "channel_title" => "test_channel_title_3",
+                            "thumbnail_url" => nil
                         }
                     ],
                     "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D"
@@ -450,17 +471,20 @@ RSpec.describe YoutubeService do
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_1",
                             "title" => "千鳥のコント",
-                            "channel_title" => "test_channel_title"
+                            "channel_title" => "test_channel_title",
+                            "thumbnail_url" => nil
                         },
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_2",
                             "title" => "千鳥の漫才",
-                            "channel_title" => "test_channel_title_2"
+                            "channel_title" => "test_channel_title_2",
+                            "thumbnail_url" => nil
                         },
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_5",
                             "title" => "千鳥のこだわらないネタ",
-                            "channel_title" => "test_channel_title_5"
+                            "channel_title" => "test_channel_title_5",
+                            "thumbnail_url" => nil
                         }
                     ],
                     "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E3%83%8D%E3%82%BF"
@@ -472,12 +496,14 @@ RSpec.describe YoutubeService do
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_3",
                             "title" => "かまいたちのコント",
-                            "channel_title" => "test_channel_title_3"
+                            "channel_title" => "test_channel_title_3",
+                            "thumbnail_url" => nil
                         },
                         {
                             "url" => "https://www.youtube.com/watch?v=test_video_4",
                             "title" => "かまいたちの漫才",
-                            "channel_title" => "test_channel_title_4"
+                            "channel_title" => "test_channel_title_4",
+                            "thumbnail_url" => nil
                         }
                     ],
                     "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E3%83%8D%E3%82%BF"
