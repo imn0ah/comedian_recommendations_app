@@ -46,7 +46,7 @@
     background-color: #FAF1E3;
 }
 
-.recommendation-form {
+main:has(.recommendation-form) {
     background-color: #FAF1E3;
 }
 
