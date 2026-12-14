@@ -19,6 +19,9 @@
                         </h3>
                         <% if recommendation["videos"].empty? %>
                             <%= image_tag("no_video.png", class: "img-fluid w-100 rounded-3 mb-2") %>
+                            <% if !recommendation["success"] %>
+                                <p class="text-danger"><%= recommendation["error"] %></p>
+                            <% end %>
                             <p class="mt-auto mb-0"><%= link_to "YouTubeで動画を探す", recommendation["search_url"], class: "btn btn-secondary-custom w-100 rounded-3 small" %></p>
                         <% else %>
                             <% videos = recommendation["videos"] %>

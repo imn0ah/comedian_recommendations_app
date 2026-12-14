@@ -27,13 +27,17 @@ RSpec.describe YoutubeService do
                     "name" => "千鳥",
                     "reason" => "推薦理由1",
                     "videos" => [],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D",
+                    "success" => true,
+                    "error" => nil
                 },
                 {
                     "name" => "かまいたち",
                     "reason" => "推薦理由2",
                     "videos" => [],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D",
+                    "success" => true,
+                    "error" => nil
                 }
             ])
         end
@@ -48,13 +52,17 @@ RSpec.describe YoutubeService do
                     "name" => "千鳥",
                     "reason" => "推薦理由1",
                     "videos" => [],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D",
+                    "success" => false,
+                    "error" => "動画の取得に失敗しました"
                 },
                 {
                     "name" => "かまいたち",
                     "reason" => "推薦理由2",
                     "videos" => [],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D",
+                    "success" => false,
+                    "error" => "動画の取得に失敗しました"
                 }
             ])
         end
@@ -143,7 +151,9 @@ RSpec.describe YoutubeService do
                             "thumbnail_url" => "https://i.ytimg.com/vi/test_video_1/mqdefault.jpg"
                         }
                     ],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D",
+                    "success" => true,
+                    "error" => nil
                 },
                 {
                     "name" => "かまいたち",
@@ -157,7 +167,9 @@ RSpec.describe YoutubeService do
 
                         }
                     ],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D",
+                    "success" => true,
+                    "error" => nil
                 }
             ])
         end
@@ -213,7 +225,9 @@ RSpec.describe YoutubeService do
                             "thumbnail_url" => nil
                         }
                     ],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D",
+                    "success" => true,
+                    "error" => nil
                 },
                 {
                     "name" => "かまいたち",
@@ -226,7 +240,9 @@ RSpec.describe YoutubeService do
                             "thumbnail_url" => nil
                         }
                     ],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D",
+                    "success" => true,
+                    "error" => nil
                 }
             ])
         end
@@ -299,7 +315,9 @@ RSpec.describe YoutubeService do
                             "thumbnail_url" => nil
                         }
                     ],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D",
+                    "success" => true,
+                    "error" => nil
                 },
                 {
                     "name" => "かまいたち",
@@ -312,7 +330,9 @@ RSpec.describe YoutubeService do
                             "thumbnail_url" => nil
                         }
                     ],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D",
+                    "success" => true,
+                    "error" => nil
                 }
             ])
         end
@@ -383,7 +403,9 @@ RSpec.describe YoutubeService do
                             "thumbnail_url" => nil
                         }
                     ],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D",
+                    "success" => true,
+                    "error" => nil
                 },
                 {
                     "name" => "かまいたち",
@@ -402,7 +424,9 @@ RSpec.describe YoutubeService do
                             "thumbnail_url" => nil
                         }
                     ],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D",
+                    "success" => true,
+                    "error" => nil
                 }
             ])
         end
@@ -487,7 +511,9 @@ RSpec.describe YoutubeService do
                             "thumbnail_url" => nil
                         }
                     ],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E3%83%8D%E3%82%BF"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E3%83%8D%E3%82%BF",
+                    "success" => true,
+                    "error" => nil
                 },
                 {
                     "name" => "かまいたち",
@@ -506,7 +532,9 @@ RSpec.describe YoutubeService do
                             "thumbnail_url" => nil
                         }
                     ],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E3%83%8D%E3%82%BF"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E3%83%8D%E3%82%BF",
+                    "success" => true,
+                    "error" => nil
                 }
             ])
         end
@@ -554,15 +582,134 @@ RSpec.describe YoutubeService do
                     "name" => "千鳥",
                     "reason" => "推薦理由1",
                     "videos" => [],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D",
+                    "success" => true,
+                    "error" => nil
                 },
                 {
                     "name" => "かまいたち",
                     "reason" => "推薦理由2",
                     "videos" => [],
-                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D"
+                    "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D",
+                    "success" => true,
+                    "error" => nil
                 }
             ])
+        end
+
+        it "接続タイムアウトが発生した場合にエラー情報を返すこと" do
+        allow(Net::HTTP).to receive(:get_response).and_raise(Net::OpenTimeout)
+
+        expect(service.search(
+            recommendations: recommendations,
+            genre: genre
+        )).to eq([
+            {
+            "name" => "千鳥",
+            "reason" => "推薦理由1",
+            "videos" => [],
+            "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D",
+            "success" => false,
+            "error" => "動画の取得に失敗しました"
+            },
+            {
+            "name" => "かまいたち",
+            "reason" => "推薦理由2",
+            "videos" => [],
+            "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D",
+            "success" => false,
+            "error" => "動画の取得に失敗しました"
+            }
+        ])
+        end
+
+        it "読み取りタイムアウトが発生した場合にエラー情報を返すこと" do
+        allow(Net::HTTP).to receive(:get_response).and_raise(Net::ReadTimeout)
+
+        expect(service.search(
+            recommendations: recommendations,
+            genre: genre
+        )).to eq([
+            {
+            "name" => "千鳥",
+            "reason" => "推薦理由1",
+            "videos" => [],
+            "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D",
+            "success" => false,
+            "error" => "動画の取得に失敗しました"
+            },
+            {
+            "name" => "かまいたち",
+            "reason" => "推薦理由2",
+            "videos" => [],
+            "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D",
+            "success" => false,
+            "error" => "動画の取得に失敗しました"
+            }
+        ])
+        end
+
+        it "不正なJSONが返された場合にエラー情報を返すこと" do
+        allow(Net::HTTP).to receive(:get_response).and_return(response)
+        allow(response).to receive(:body).and_return("invalid json")
+
+        expect(service.search(
+            recommendations: recommendations,
+            genre: genre
+        )).to eq([
+            {
+            "name" => "千鳥",
+            "reason" => "推薦理由1",
+            "videos" => [],
+            "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D",
+            "success" => false,
+            "error" => "動画の取得に失敗しました"
+            },
+            {
+            "name" => "かまいたち",
+            "reason" => "推薦理由2",
+            "videos" => [],
+            "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D",
+            "success" => false,
+            "error" => "動画の取得に失敗しました"
+            }
+        ])
+        end
+
+        it "一部の芸人で例外が発生しても他の芸人の処理を継続できること" do
+        allow(Net::HTTP).to receive(:get_response) do |uri|
+            query = URI.decode_www_form(uri.query).to_h["q"]
+
+            if query == "千鳥 漫才"
+            raise Net::OpenTimeout
+            else
+            response
+            end
+        end
+
+        allow(response).to receive(:body).and_return({ "items" => [] }.to_json)
+
+        expect(service.search(
+            recommendations: recommendations,
+            genre: genre
+        )).to eq([
+            {
+            "name" => "千鳥",
+            "reason" => "推薦理由1",
+            "videos" => [],
+            "search_url" => "https://www.youtube.com/results?search_query=%E5%8D%83%E9%B3%A5+%E6%BC%AB%E6%89%8D",
+            "success" => false,
+            "error" => "動画の取得に失敗しました"
+            },
+            {
+            "name" => "かまいたち",
+            "reason" => "推薦理由2",
+            "videos" => [],
+            "search_url" => "https://www.youtube.com/results?search_query=%E3%81%8B%E3%81%BE%E3%81%84%E3%81%9F%E3%81%A1+%E6%BC%AB%E6%89%8D",
+            "success" => true,
+            "error" => nil
+            }
+        ])
         end
     end
 end
