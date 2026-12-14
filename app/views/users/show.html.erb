@@ -1,7 +1,46 @@
-<h1>マイページ</h1>
+<div class="user-show py-5">
+  <div class="container">
+    <div class="bg-white rounded-4 shadow-sm p-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h1 class="fw-bold ">マイページ</h1>
+          <p class="text-muted mb-0">あなたが投稿したおすすめを管理できます。</p>
+        </div>
+        <%= link_to "あなたのおすすめを投稿しよう！", new_post_path, class: "btn fw-bold px-4 py-3 rounded-3 btn-primary-custom" %>
+      </div>
 
-<% @posts.each do |post| %>
-  <p><%= post.comedian.name %></p>
-  <p><%= post.content %></p>
-  <%= link_to "編集する", edit_post_path(post.id) %>
-<% end %>
+      <h2 class="fs-5 fw-bold user-show-heading mb-3">
+        自分のおすすめ投稿
+        <span class="text-muted">(<%= @posts.count %>件)</span>
+      </h2>
+
+      <div class="row g-4">
+        <% if @posts.present? %>
+          <% @posts.each do |post| %>
+            <div class="col-12">
+              <div class="bg-white border rounded-3 p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                  <div>
+                    <h3 class="fs-5 fw-bold"><%= post.comedian.name %></h3>
+                    <p class="small text-muted mb-0">投稿日:<%= post.created_at.strftime("%Y/%m/%d") %></p>
+                  </div>
+                  <%= link_to "編集する", edit_post_path(post.id), class: "btn btn-secondary-custom" %>
+                </div>
+                <p class="mb-0"><%= post.content %></p>
+              </div>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="col-12">
+            <div class="bg-white border rounded-3 p-5 text-center">
+              <i class="bi bi-file-earmark-text fs-1 hero-highlight d-block mb-3"></i>
+              <h3 class="fs-5 fw-bold">まだおすすめ投稿がありません</h3>
+              <p class="text-muted">あなたの好きな芸人をみんなにおすすめしてみませんか？</p>
+              <%= link_to "あなたのおすすめを投稿しよう！", new_post_path, class: "btn fw-bold px-4 py-3 rounded-3 btn-primary-custom" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

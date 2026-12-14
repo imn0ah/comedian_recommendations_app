@@ -80,6 +80,15 @@
     background-color: #FAF1E3;
 }
 
+main:has(.user-show) {
+    background-color: #FAF1E3;
+}
+
+.user-show-heading {
+    border-left: 4px solid #F28C28;
+    padding-left: 12px;
+}
+
 .header-logo {
     background-color: #F28C28;
     color: #FFFFFF;
