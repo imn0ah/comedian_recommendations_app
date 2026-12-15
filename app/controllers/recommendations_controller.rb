@@ -3,6 +3,11 @@ class RecommendationsController < ApplicationController
   end
 
   def create
+    if params[:mood].blank? || params[:genre].blank? || params[:style].blank? || params[:popularity].blank?
+      @error = "すべての条件を選択してください"
+      return render :new
+    end
+
     service = OpenaiService.new
 
     response = service.generate(
