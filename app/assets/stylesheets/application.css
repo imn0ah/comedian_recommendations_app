@@ -54,6 +54,14 @@ main:has(.recommendation-form) {
     max-width: 600px;
 }
 
+main:has(.auth-form) {
+    background-color: #FAF1E3;
+}
+
+.auth-card {
+    max-width: 600px;
+}
+
 .recommendation-option {
     background-color: #FFFCF8;
     color: #292524;
