@@ -3,9 +3,7 @@ class PostsController < ApplicationController
   before_action :set_post, only: [ :edit, :update ]
 
   def index
-    @comedians = Comedian.joins(:posts)
-                         .group("comedians.id")
-                         .order(Arel.sql("MAX(posts.created_at) DESC"))
+    @comedians = Comedian.recently_posted
   end
 
   def new
@@ -25,7 +23,7 @@ class PostsController < ApplicationController
     redirect_to posts_path, notice: "投稿しました"
 
     rescue ActiveRecord::RecordInvalid => e
-      flash.now[:alert] = e.record.errors.messages.values.flatten.first
+      flash.now[:alert] = first_error_message(e.record)
       render :new, status: :unprocessable_entity
   end
 
@@ -36,7 +34,7 @@ class PostsController < ApplicationController
     if @post.update(post_params)
       redirect_to comedian_path(@post.comedian_id), notice: "編集しました"
     else
-      flash.now[:alert] = @post.errors.messages.values.flatten.first
+      flash.now[:alert] = first_error_message(@post)
       render :edit, status: :unprocessable_entity
     end
   end
@@ -51,5 +49,9 @@ class PostsController < ApplicationController
     @post = current_user.posts.find(params[:id])
   rescue ActiveRecord::RecordNotFound
     redirect_to posts_path, alert: "指定された投稿は編集できません"
+  end
+
+  def first_error_message(record)
+    record.errors.messages.values.flatten.first
   end
 end
