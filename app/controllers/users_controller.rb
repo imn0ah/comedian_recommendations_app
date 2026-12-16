@@ -1,8 +1,8 @@
 class UsersController < ApplicationController
-before_action :authenticate_user!, only: [ :show ]
+  before_action :authenticate_user!, only: [ :show ]
 
   def show
     @user = current_user
-    @posts = @user.posts.recent
+    @posts = @user.posts.includes(:comedian).recent
   end
 end
