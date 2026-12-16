@@ -7,4 +7,5 @@ class Post < ApplicationRecord
     scope: :user_id,
     message: "既にこの芸人の投稿はされています"
   }
+  scope :recent, -> { order(created_at: :desc) }
 end
