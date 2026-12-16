@@ -81,6 +81,13 @@ jobs:
         with:
           bundler-cache: true
 
+      - name: Set up Chrome
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v2
+        with:
+          chrome-version: "156"
+          install-chromedriver: true
+
       - name: Prepare test database
         env:
           RAILS_ENV: test
@@ -93,4 +100,5 @@ jobs:
         env:
           RAILS_ENV: test
           DATABASE_URL: postgres://postgres:postgres@localhost:5432
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: bundle exec rspec
