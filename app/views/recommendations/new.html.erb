@@ -10,7 +10,7 @@
                 <%= @error %>
             <% end %>
 
-            <div class="bg-white rounded-4 shadow-sm p-4 mx-auto recommendation-card" data-loading-target="form">
+            <div class="bg-white rounded-4 shadow-sm p-3 p-sm-4 mx-auto recommendation-card" data-loading-target="form">
                 <%= form_with url: recommendations_path, method: :post, data: { action: "turbo:submit-start->loading#show turbo:submit-end->loading#hide"  } do |f| %>
                     <fieldset class="mb-4 pb-4 border-bottom">
                         <legend class="fs-5 fw-bold mb-3">
@@ -18,10 +18,19 @@
                             今の気分
                         </legend>
                             <div class="row g-2">
-                                <% ["思いっきり笑いたい", "ほっこりしたい", "じわじわ笑いたい", "こだわらない"].each do |mood| %>
+                                <% {
+                                      "思いっきり笑いたい"=> ["思いっきり","笑いたい"],
+                                      "ほっこりしたい"=> ["ほっこりしたい"],
+                                      "じわじわ笑いたい"=> ["じわじわ","笑いたい"],
+                                      "こだわらない"=>["こだわらない"]
+                                    }.each do |mood, label_parts| %>
                                     <div class="col-6">
                                         <%= f.radio_button :mood, mood, class: "btn-check" %>
-                                        <%= f.label :mood, mood, value: mood, class: "btn w-100 py-3 recommendation-option" %>
+                                        <%= f.label :mood, value: mood, class: "btn w-100 h-100 py-3 recommendation-option d-flex align-items-center justify-content-center" do %>
+                                            <span>
+                                                <%= safe_join(label_parts.map { |part| tag.span(part, class: "d-inline-block") }) %>
+                                            </span>
+                                        <% end %>
                                     </div>
                                 <% end %>
                             </div>
@@ -35,7 +44,7 @@
                                 <% ["漫才", "コント", "フリートーク", "こだわらない"].each do |genre| %>
                                     <div class="col-6">
                                         <%= f.radio_button :genre, genre, class: "btn-check" %>
-                                        <%= f.label :genre, genre, value: genre, class: "btn w-100 py-3 recommendation-option" %>
+                                        <%= f.label :genre, genre, value: genre, class: "btn w-100 h-100 py-3 d-flex align-items-center justify-content-center recommendation-option" %>
                                     </div>
                                 <% end %>
                             </div>
@@ -49,7 +58,7 @@
                                 <% ["テンポが良い", "シュール", "共感できる", "こだわらない"].each do |style| %>
                                     <div class="col-6">
                                         <%= f.radio_button :style, style, class: "btn-check" %>
-                                        <%= f.label :style, style, value: style, class: "btn w-100 py-3 recommendation-option" %>
+                                        <%= f.label :style, style, value: style, class: "btn w-100 h-100 py-3 d-flex align-items-center justify-content-center recommendation-option" %>
                                     </div>
                                 <% end %>
                             </div>
@@ -60,10 +69,19 @@
                             知名度
                         </legend>
                             <div class="row g-2">
-                                <% ["有名", "お笑い好きは知っている", "まだあまり知られていない", "こだわらない"].each do |popularity| %>
+                                <% {
+                                    "有名" => ["有名"],
+                                    "お笑い好きは知っている" => ["お笑い好きは", "知っている"],
+                                    "まだあまり知られていない" => ["まだあまり", "知られていない"],
+                                    "こだわらない" => ["こだわらない"]
+                                }.each do |popularity, label_parts| %>
                                     <div class="col-6">
                                         <%= f.radio_button :popularity, popularity, class: "btn-check" %>
-                                        <%= f.label :popularity, popularity, value: popularity, class: "btn w-100 py-3 recommendation-option" %>
+                                        <%= f.label :popularity, value: popularity, class: "btn w-100 h-100 py-3 recommendation-option d-flex align-items-center justify-content-center" do %>
+                                            <span>
+                                                <%= safe_join(label_parts.map { |part| tag.span(part, class: "d-inline-block") }) %>
+                                            </span>
+                                        <% end %>
                                     </div>
                                 <% end %>
                             </div>
@@ -71,7 +89,7 @@
                     <%= f.submit "この条件でおすすめを探す", class: "btn btn-primary-custom w-100 py-3 fw-bold rounded-3" %>
                 <% end %>
             </div>
-            <div class="d-none bg-white rounded-4 shadow-sm p-5 text-center mx-auto recommendation-card" data-loading-target="loading">
+            <div class="d-none bg-white rounded-4 shadow-sm p-3 p-sm-5 text-center mx-auto recommendation-card" data-loading-target="loading">
                 <div class="spinner-border hero-highlight mb-4" aria-hidden="true"></div>
                 <h2 class="fs-5 fw-bold mb-3">あなたにぴったりのお笑いを探しています！</h2>
                 <p class="text-muted mb-2">AIがあなたの気分に合わせて芸人を選んでいます</p>

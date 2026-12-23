@@ -97,6 +97,10 @@ main:has(.user-show) {
     padding-left: 12px;
 }
 
+.recommendation-option .d-inline-block {
+    white-space: nowrap;
+}
+
 .header-logo {
     background-color: #F28C28;
     color: #FFFFFF;
@@ -107,4 +111,34 @@ main:has(.user-show) {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+@media (max-width: 991.98px) {
+    .header-nav {
+        display: none;
+        width: 100%;
+    }
+
+    .header-nav.is-open {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .home-hero h1 {
+        font-size: 1.5rem;
+        line-height: 1.4;
+    }
+}
+
+@media (max-width: 359.98px) {
+     .home-hero p {
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .recommendation-option {
+        font-size:  0.875rem;
+        padding-inline: 0.25rem;
+    }
 }

@@ -1,10 +1,20 @@
-<header class="d-flex justify-content-between align-items-center gap-3 p-3">
+<header class="d-flex flex-wrap flex-lg-nowrap justify-content-between align-items-center gap-3 p-3" data-controller="header">
     <%= link_to root_path, class: "d-flex align-items-center gap-2 fs-3 fw-bold text-dark text-decoration-none" do %>
       <i class="header-logo bi bi-emoji-smile" aria-hidden="true"></i>
       <span>お笑い相談所</span>
     <% end %>
 
-  <nav class="d-flex align-items-center gap-3">
+    <button
+     type="button" aria-label="ナビゲーション" 
+     aria-expanded="false" 
+     aria-controls="header-menu" 
+     data-header-target="button"
+     class="btn d-lg-none" data-action="click->header#toggle"
+    >
+        <i class="bi bi-list fs-2" aria-hidden="true"></i>
+    </button>
+
+  <nav id="header-menu" class="d-lg-flex align-items-center gap-3 header-nav" data-header-target="menu">
     <%= link_to "AIおすすめ", new_recommendation_path, class: "text-dark text-decoration-none fw-medium" %>
     <%= link_to "みんなのおすすめ", posts_path, class: "text-dark text-decoration-none fw-medium" %>
     <% if user_signed_in? %>
