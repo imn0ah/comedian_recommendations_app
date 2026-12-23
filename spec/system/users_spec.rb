@@ -80,7 +80,9 @@ RSpec.describe "投稿機能", type: :system do
         fill_in "パスワード", with: user.password
         click_button "ログイン"
 
-        click_link "みんなのおすすめ"
+        within "#header-menu" do
+            click_link "みんなのおすすめ"
+        end
         click_link "おすすめ投稿をする"
         fill_in "芸人名orコンビ名", with: "千鳥"
         fill_in "おすすめ理由", with: "漫才もトークも面白い"
