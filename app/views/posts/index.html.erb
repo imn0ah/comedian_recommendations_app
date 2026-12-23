@@ -1,9 +1,9 @@
 <section class="post-index py-5">
     <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div>
+        <div class="d-flex flex-column flex-md-row gap-3 justify-content-between align-items-center mb-4">
+            <div class="text-center text-lg-start">
                 <h1 class="fw-bold display-6 mb-2">みんなのおすすめ一覧</h1>
-                <p class="text-muted">みんながおすすめした芸人をチェックしよう！</p>
+                <p class="text-muted">みんながおすすめした芸人を<br class="d-md-none d-lg-none">チェックしよう！</p>
             </div>
             <div>
                 <%= link_to "おすすめ投稿をする", new_post_path, class: "btn btn-primary-custom" %>
@@ -11,7 +11,7 @@
         </div>
         <div class="row g-4">
             <% @comedians.each do |comedian| %>
-                <div class="col-6">
+                <div class="col-12 col-md-6">
                     <div class="card rounded-3 shadow-sm h-100">
                         <div class="card-body p-4 d-flex flex-column">
                             <h2 class="card-title fs-5 fw-bold border-bottom pb-3"><%= comedian.name %></h2>
