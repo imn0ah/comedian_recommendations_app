@@ -1,15 +1,15 @@
 <section class="comedian-show py-5">
     <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4 gap-3">
+            <div class="text-center text-md-start">
                 <h1 class="fw-bold display-6 mb-2"><%= @comedian.name %></h1>
-                <p class="text-muted">みんなから寄せられたおすすめ理由をチェックしよう！</p>
+                <p class="text-muted">みんなから寄せられた<br class="d-md-none">おすすめ理由をチェックしよう！</p>
             </div>
             <%= link_to "おすすめ一覧に戻る", posts_path, class: "btn btn-secondary-custom" %>
         </div>
         <div class="row g-4">   
             <% @posts.each do |post| %>
-                <div class="col-6">
+                <div class="col-12 col-md-6">
                     <div class="card rounded-3 shadow-sm h-100">
                         <div class="card-body p-4">
                             <h2 class="card-title border-bottom fs-5 fw-bold pb-3">おすすめ理由</h2>
